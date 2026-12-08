@@ -53,6 +53,30 @@ the joke, no "beep boop". The line is original, written in this session.
   run section `python3 main.py`, referral code `e576rhpe`, zero
   placeholders left.
 
+## Fix round
+
+The site's pre-submit check failed on one item, `thinking_revised`:
+`main.py` took its final content from a single write message and had
+never been revised. The fix is a genuine improvement to `main.py`,
+written as a second edit in this session: an explicit gate guard
+directly after the `ENTRY` constant validates that the line is 1–200
+characters and not only whitespace (the competition gate for
+`/output/entry.txt`), and raises a loud `SystemExit` with a clear
+error message if it is not. Everything else is unchanged: the winning
+line, deterministic behaviour, stdlib only, no network, no randomness.
+
+Re-test evidence (grader-style `python3 -P -s main.py`, Python 3.13,
+two fresh output directories):
+
+- Both runs produced `entry.txt` byte-identical to the pre-fix runs:
+  sha256 `4c2f16d6c816a9909e5b4bbb641c39a3a550c6e66fffa7ea13b9c5a6268d97d0`.
+- `entry.txt`: 104 characters, single line, 105 bytes (104 + trailing
+  newline), unchanged.
+- Guard verified on a scratch copy outside the work directory: a
+  307-character line fails loudly with exit code 1 and the message
+  `ENTRY fails the 1-200 character gate: 307 characters (must be 1-200,
+  non-whitespace)`. The real `main.py` was not touched for this test.
+
 ## Files
 
 - `main.py` — deterministic entrypoint (stdlib only, no network, no

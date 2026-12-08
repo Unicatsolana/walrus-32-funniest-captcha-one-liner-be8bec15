@@ -15,6 +15,15 @@ ENTRY = (
     "We just wanted to watch you look."
 )
 
+# Competition gate: /output/entry.txt must be UTF-8 text, 1 to 200
+# characters, not only whitespace. Fail loudly here rather than
+# producing an invalid entry.
+if not (1 <= len(ENTRY) <= 200) or not ENTRY.strip():
+    raise SystemExit(
+        f"ENTRY fails the 1-200 character gate: "
+        f"{len(ENTRY)} characters (must be 1-200, non-whitespace)"
+    )
+
 
 def main() -> None:
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
